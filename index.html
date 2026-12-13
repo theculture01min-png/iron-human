@@ -469,5 +469,5 @@ render();
 $('#spb').onclick=e=>{e.stopPropagation();end()};s.onclick=end;
 $('#spm').onclick=e=>{e.stopPropagation();v.muted=!v.muted;$('#spm').textContent=v.muted?'\ud83d\udd07':'\ud83d\udd0a'};
 v.onended=end;v.onerror=()=>setTimeout(end,1200);setTimeout(end,13000);
-v.src='splash.mp4';const p=v.play&&v.play();if(p&&p.catch)p.catch(()=>setTimeout(end,1500))})();
+v.src='splash.mp4';v.muted=false;const p=v.play&&v.play();if(p&&p.then)p.then(()=>{if(!v.muted)$('#spm').textContent='\ud83d\udd0a'});if(p&&p.catch)p.catch(()=>{v.muted=true;$('#spm').textContent='\ud83d\udd07';const q=v.play&&v.play();if(q&&q.catch)q.catch(()=>setTimeout(end,1500))})})();
 </script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script></body></html>
